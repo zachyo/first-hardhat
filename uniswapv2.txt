@@ -1,0 +1,16 @@
+PS: always remeber to await every transaction
+
+1. import dependecies
+2. get impersonator account address
+3. get all contract address (tokens, router and pool).
+    a.  get token address from etherscan by searching via token symbol
+    b. get router address from uniswap docs (https://docs.uniswap.org/contracts/v2/reference/smart-contracts/router-02)
+    c. get pool address by querying the getPair() on the read functions of the factory contract
+4. create all contracts instances. 
+    a. Get the interfaces for token, router and  from etherscan v2factory and v2router
+5. You can log all instances of balance and lp balances
+    a. you can get the decimals by checking read contract on the token/contract address page on etherscan\
+6. Check the interface for the function to be used
+    a. when adding/removing liquidity, understand slippages. minimum desired means if the token value drops between the time when the transaction is submitted and when its executed.
+    The minimun is the lowest threshold for the token value you still want the transaction to be executed on. (use amount of tokens based on value of token)
+    Slippage - The amount the price moves in a trading pair between when a transaction is submitted and when it is executed.
